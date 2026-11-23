@@ -85,6 +85,36 @@ Por eso la lista usa esa URL y `recipes.json` tiene una receta `youtube.com` que
 para que solo se vea el vídeo, y que pulsa «Rechazar todo» en el aviso de cookies de YouTube. Comprobado en navegador de escritorio (vídeo a pantalla
 completa, sin controles, con sonido); sin probar en el WebView del Chromecast. Si el aviso de YouTube no se rechaza solo, se hace una vez con el modo cursor.
 
+### Radio y plataformas (2026-11-23, app 0.5.0 o posterior)
+
+El dueño de la lista cambió Aragón TV por CMM (Castilla-La Mancha Media, flujo HLS de Kaltura, el mismo que da TDTChannels; responde 200) en el propio
+repositorio. Su entrada lleva `tvg-id="CMM"`, pero el id de la guía es `CMM.TV` (sin ese id no muestra programa), y `x-login="1"` no hace nada en un flujo
+directo; sin `x-web` no hay página a la que volver. No se tocó: es edición del dueño.
+
+**Radio** (`group-title="Radio"`, `x-audio="1"`). Flujos de las propias emisoras, sacados de la API abierta de radio-browser.info y comprobados con
+`curl` (todos `https`, `audio/mpeg`, 200):
+
+| Emisora | URL | Notas |
+|---|---|---|
+| Rock FM | `https://rockfm-cope-rrcast.flumotion.com/cope/rockfm.mp3` | Icecast de COPE, 128 kbps. Existe también HLS (`rockfm-cope.flumotion.com/playlist.m3u8`, AAC 64) |
+| Kiss FM | `https://bbkissfm.kissfmradio.cires21.com/bbkissfm.mp3` | 56 kbps. Redirige 3 veces (gestor de anuncios, token `wmsAuthSign` por petición) hasta un Icecast en el puerto 8443; el token se genera en cada petición, así que la URL fija vale |
+| Los 40 Classic | `https://playerservices.streamtheworld.com/api/livestream-redirect/LOS40_CLASSIC.mp3` | Redirige a un servidor de StreamTheWorld (el número cambia), 128 kbps |
+
+Sin guía de programación (la de TDTChannels es de TV). Sin probar en el Chromecast: lo más dudoso son las 3 redirecciones de Kiss FM con el reproductor de Android.
+
+**Plataformas** (`group-title="Plataformas"`, `x-login="1"`, `x-recipe="plataforma"`). Son las webs, no directos; la receta `plataforma` quita la pantalla
+completa forzada y el autoplay, que en Netflix habría subido el sonido de los vídeos de portada. Cargadas en Chromium de escritorio:
+
+| Plataforma | URL | Qué se ve |
+|---|---|---|
+| HBO Max | `https://www.hbomax.com/es/es` | `max.com` redirige aquí; aviso de cookies |
+| Netflix | `https://www.netflix.com/browse` | sin sesión pasa a `/es/login?nextpage=…browse`: formulario de correo y contraseña (con reCAPTCHA) |
+| Prime Video | `https://www.primevideo.com/` | redirige a `/offers/nonprimehomepage`; aviso de cookies de Amazon |
+| Disney+ | `https://www.disneyplus.com/es-es` | portada con «Iniciar sesión» |
+
+Sin probar: el inicio de sesión con el cursor, y sobre todo la reproducción (Widevine en el WebView del Chromecast; Netflix y otras plataformas pueden
+rechazar el WebView o limitar la calidad). Las apps oficiales de cada plataforma suelen estar ya instaladas en el Chromecast y serían más fiables.
+
 ### Squirrel y Squirrel 2
 
 Son dos canales de TDT de Squirrel Media: Squirrel (cine; `squirreltv.es`) y Squirrel 2 o «Squirreldos» (ficción; `squirrel2.tv`).
@@ -95,7 +125,7 @@ opcional, sin canales en directo en su portada. En TDTChannels, ambos con 0 emis
 ## Con cuenta gratuita (`x-login`, app 0.2.0 o posterior)
 
 **Desde la 0.4.0 los canales de RTVE (La 1, La 2, 24 Horas, Clan, Teledeporte) van por flujo HLS directo y no necesitan cuenta**;
-solo piden cuenta si cae a la web (`x-web`). Aragón TV sigue siendo el único con cuenta de verdad. Los tres textos siguientes
+solo piden cuenta si cae a la web (`x-web`). Aragón TV era el único con cuenta de verdad (el 2026-11-23 el dueño lo sustituyó por CMM en la lista). Los tres textos siguientes
 describen la web: La 1, La 2, Teledeporte, Clan (RTVE, `login_advice`) y Aragón TV (aragonplay.es). Están en la lista; la primera vez hay que
 iniciar sesión con OK (modo cursor y teclado) y la sesión queda guardada. Sin probar en el Chromecast: no se sabe aún si el
 formulario de acceso funciona con el cursor, si el directo arranca solo tras iniciar sesión, ni cuánto dura la sesión.
