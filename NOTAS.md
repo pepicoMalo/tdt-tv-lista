@@ -52,6 +52,16 @@ online, y ya no trae Gol Play. Que Telecinco, Cuatro, FDF, Energy, Divinity, Be 
 haya directo: los ven en la web de Mediaset (con cookies aceptadas), solo que su lista no incluye ese tipo de emisión. TDTChannels
 solo da enlaces directos `.m3u8`/YouTube; los `.m3u8` se reproducen desde la app 0.3.0 (ver más abajo), los de YouTube no.
 
+**Compatibilidad de formato con TDTChannels (2026-11-30).** Esta lista es M3U extendido normal (`tvg-id`, `tvg-logo`, `group-title`) más los
+atributos `x-*`, que otros reproductores ignoran; los `tvg-id` son los de su guía. Su `tv.m3u8` (576 entradas, comprobado hoy) trae lo mismo
+más `tvg-name`, 57 líneas `#EXTVLCOPT`, 9 URL `http`, y repite cada canal con varias fuentes (mismo id y nombre); solo 198 de las 576 entradas
+llevan `tvg-id`. Su `radio.m3u8` marca las emisoras con `radio="true"` y casi todas sus URL son mp3/aac (solo 150 de 1.050 acaban en `.m3u8`).
+La app solo descarga `canales.m3u` y `recipes.json` de su URL base (este repo), así que no carga la lista de TDTChannels directamente, pero
+sirve copiar entradas suyas a esta lista. Si algún día se cargase su fichero tal cual, la app 0.5.2 no lo entendería del todo: toma la
+primera línea `#EXTM3U` (la de ellos no lleva `url-tvg`: está en la segunda) y se queda sin guía; no entiende `radio="true"` (hay que poner
+`x-audio="1"`); descarta las `http`; ignora `#EXTVLCOPT` (referer, user-agent); y no agrupa las fuentes repetidas, con lo que el mismo canal
+saldría varias veces en el zapping. Las URL de `stream.ads.ottera.tv` llevan marcadores sin rellenar (`[LMT]`, `[IP]`…): no sirven tal cual.
+
 ### Flujos HLS directos (app 0.3.0 o posterior)
 
 Una URL que termina en `.m3u8` se reproduce con el reproductor nativo de Android, sin página web, sin cuenta y sin cookies.
@@ -73,6 +83,11 @@ unos 2,5 días; TDTChannels la regenera cada día sobre las 07:00 UTC). El `tvg-
 (`La1.TV`, `TDP.TV`, `324.TV`, `13.TV`, `RMTV.TV`, `Bemad.TV`…). Cubre 31 de los 37 canales activos; **no tiene Atresmedia**
 (Antena 3, laSexta, Neox, Nova, Mega, Atreseries), que salen sin programa. Comprobado el 2026-11-19 con el analizador real:
 400 ms para leer el XML y 97 KB de caché en disco.
+
+Desde la app 0.5.2 el rótulo que sale al cambiar de canal (y con la tecla Info) lleva debajo el programa de ahora y el siguiente, con su
+horario en hora local; el siguiente es el primero que empieza después de este momento. Si el canal no está en la guía no sale nada. El
+2026-11-30 la guía cubría del 29-nov 23:00 UTC al 3-dic 23:00 UTC en conjunto, y los canales mirados (La 1, Telecinco, Be Mad, La Séptima,
+CMM) llegaban hasta el 2-dic, así que hay siguiente casi siempre (en el último programa de la guía solo sale «Ahora»). Sin probar en el Chromecast.
 
 ### La Séptima (2026-11-19)
 
