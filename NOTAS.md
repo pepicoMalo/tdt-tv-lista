@@ -85,6 +85,14 @@ Por eso la lista usa esa URL y `recipes.json` tiene una receta `youtube.com` que
 para que solo se vea el vídeo, y que pulsa «Rechazar todo» en el aviso de cookies de YouTube. Comprobado en navegador de escritorio (vídeo a pantalla
 completa, sin controles, con sonido); sin probar en el WebView del Chromecast. Si el aviso de YouTube no se rechaza solo, se hace una vez con el modo cursor.
 
+**2026-11-30 (app 0.5.1 o posterior):** en el Chromecast esa página no arrancó: YouTube se queja de que «el navegador no es seguro». Causa probable (no
+comprobada en el dispositivo): YouTube redirige a un inicio de sesión de Google, que rechaza los WebView. Desde la 0.5.1, ante una URL de directo o vídeo de
+YouTube (`/channel/<UC…>/live`, `/watch?v=`, `/live/<id>`, `youtu.be/<id>` o `/embed/…`) la app no abre la página: carga una propia con el reproductor
+incrustado (`/embed/live_stream?channel=<UC…>&autoplay=1&controls=0…`) en un iframe, usando `loadDataWithBaseURL` con origen `https://pepicomalo.github.io/tdt-tv/`;
+ese origen es el `Referer` que evita el error 153. La lista no cambia (sigue la URL `/channel/<id>/live`). Comprobado en Chromium de escritorio con una página en
+`localhost`: el directo arranca solo, con sonido y sin aviso de cookies ni de inicio de sesión. Sin probar en el WebView. No vale `/@alias/live` (hace falta el id
+`UC…` del canal). Con la 0.5.0 o anterior sigue sin funcionar.
+
 ### Radio y plataformas (2026-11-23, app 0.5.0 o posterior)
 
 El dueño de la lista cambió Aragón TV por CMM (Castilla-La Mancha Media, flujo HLS de Kaltura, el mismo que da TDTChannels; responde 200) en el propio
