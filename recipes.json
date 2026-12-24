@@ -17,6 +17,9 @@
     "apuntmedia.es": {
       "play": "button.vjs-big-play-button"
     },
+    "cmmplay.es": {
+      "player": "iframe.player_iframe"
+    },
     "cope.es": {
       "play": ".c-card--claim__toggle__btn.toggle-btn-video"
     },

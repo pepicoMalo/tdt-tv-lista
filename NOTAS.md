@@ -138,6 +138,27 @@ completa forzada y el autoplay, que en Netflix habría subido el sonido de los v
 Sin probar: el inicio de sesión con el cursor, y sobre todo la reproducción (Widevine en el WebView del Chromecast; Netflix y otras plataformas pueden
 rechazar el WebView o limitar la calidad). Las apps oficiales de cada plataforma suelen estar ya instaladas en el Chromecast y serían más fiables.
 
+### DIGI TV (2026-12-24, app 0.6.0 o posterior)
+
+Añadida al final de la lista, en «Plataformas». DIGI TV **no tiene reproductor web** (su web solo ofrece las apps; en marzo de 2026 la
+operadora confirmó que tampoco se ve en ordenador), así que la entrada lleva `x-app="ro.digionline.tv"` (la app oficial de Google Play que
+enlaza digimobil.es/tv). En la app 0.6.0 sale una pantalla con el nombre y con OK se abre DIGI TV (o Google Play si no está instalada);
+al hacer zapping no se abre sola. Las versiones anteriores muestran la página comercial de la URL. Hace falta ser cliente de DIGI TV;
+según DIGI, hasta 5 dispositivos registrados y 4 a la vez. En Google Play hay quejas de canales «no disponible» en el Chromecast.
+Sin probar en el Chromecast.
+
+### Revisión de la lista (2026-12-24, desde el PC)
+
+Comprobadas las 45 URL activas (solo respuesta del servidor; las webs no se probaron reproduciendo, salvo CMM):
+
+- **CMM:** el flujo de Kaltura daba 404 y TDTChannels ya no lista ninguno. Cambiado a la web `https://www.cmmplay.es/live/469/Television`
+  con la receta `cmmplay.es` (deja a pantalla completa el `iframe` del reproductor; sirve también en versiones anteriores de la app).
+  Probado en Chromium de escritorio: arranca solo, sin cuenta (por eso se quitó `x-login`). El flujo directo de su reproductor lleva un
+  token que caduca, así que no se puede poner en la lista.
+- **Real Madrid TV:** la lista maestra en español responde, pero su única calidad (1080p) da 404; la inglesa (`.../2043154/rmtv-en-web/`)
+  va bien. Puede ser un fallo temporal suyo: no se ha cambiado.
+- El resto responde.
+
 ### Squirrel y Squirrel 2
 
 Son dos canales de TDT de Squirrel Media: Squirrel (cine; `squirreltv.es`) y Squirrel 2 o «Squirreldos» (ficción; `squirrel2.tv`).
